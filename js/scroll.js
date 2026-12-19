@@ -399,10 +399,9 @@
       $('#f-out').textContent = Math.round(f * 100) + '% of the arsenal';
       $('#c-out').textContent = (m < 10 ? m.toFixed(1) : Math.round(m)) + '\u00d7 World War II (' + tri(C) + ')';
       // markers on the war-size slider: multiples of WWII, plus where p* reaches 100%
-      var be = f * G / C0, marks = w.slider_markers.C_multiples_of_unit.map(function (k) {
+      var marks = w.slider_markers.C_multiples_of_unit.map(function (k) {
         return '<button type="button" data-m="' + k + '" style="left:' + sliderFromC(k) / 10 + '%">' + k + '\u00d7</button>';
       });
-      if (be > CMIN && be < CMAX) { marks.push('<button type="button" class="be" data-m="' + be + '" style="left:' + sliderFromC(be) / 10 + '%;top:0.95rem">Break-even</button>'); }
       $('#c-ticks').innerHTML = marks.join('');
       $('#v-big').textContent = pct(p);
       var fill = $('#pbar-fill'); fill.style.width = Math.min(100, p) + '%'; fill.classList.toggle('over', p > 100);

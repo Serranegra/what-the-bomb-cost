@@ -184,7 +184,6 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: var
 .ticks { position: relative; height: 2rem; font-size: 0.85rem; color: var(--line-2); }
 .ticks button { position: absolute; top: 0; transform: translateX(-50%); background: none; border: 0; border-top: 1px solid var(--line-2); color: inherit; font: inherit; padding: 0.15rem 0.3rem 0; cursor: pointer; white-space: nowrap; }
 .ticks button:hover { color: var(--line); }
-.ticks button.be { color: var(--red); border-top-color: var(--red); font-weight: 700; }
 .hint { font-size: 0.92rem; color: var(--line-2); margin: 0.2rem 0 0; }
 
 .verdict { position: sticky; top: 1.5rem; background: var(--blue-deep); padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--line-2); }
