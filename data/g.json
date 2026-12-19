@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "name": "G: cumulative US spending on nuclear weapons, 1940-1996",
+    "period": "1940-1996",
+    "price_basis_source": "1996 US dollars (as published); converted to 2025 dollars in the browser with the GDP deflator below",
+    "is_floor": true,
+    "floor_note": "The authors describe the figures as minimum estimates. Only cumulative totals exist; there is no annual time profile.",
+    "source": {
+      "name": "Atomic Audit: The Costs and Consequences of U.S. Nuclear Weapons Since 1940, Stephen I. Schwartz (ed.), Brookings Institution Press, 1998",
+      "figure": "NTI/Brookings chart 'Estimated Minimum Incurred Costs, 1940-1996'",
+      "url": "https://www.nti.org/media/pdfs/estimated_minimum_incurred_costs_us_nuclear_weapons_program.pdf",
+      "book_url": "https://www.brookings.edu/book/atomic-audit/",
+      "accessed": "2026-12-19"
+    },
+    "category_mapping_note": "Mapping of numbers to categories was inferred from the percentage shares printed in the chart; all six percentages match. Sum of the nine categories is 5,820.1 against a reported total of 5,821.0 (0.9 rounding).",
+    "author": "Henrique Barbosa"
+  },
+  "deflator": {
+    "series": "GDP chained price index, OMB Historical Tables FY2027, Table 10.1 (FY2017 = 1.000), fiscal years",
+    "base_year": 2025,
+    "index": {
+      "1996": 0.6818,
+      "2023": 1.2216,
+      "2024": 1.2526,
+      "2025": 1.2856
+    }
+  },
+  "categories": [
+    {
+      "id": "building",
+      "label": "Building the bomb",
+      "value_bn_1996usd": 409
+    },
+    {
+      "id": "deploying",
+      "label": "Deploying the bomb",
+      "value_bn_1996usd": 3241
+    },
+    {
+      "id": "targeting",
+      "label": "Targeting and controlling the bomb",
+      "value_bn_1996usd": 831
+    },
+    {
+      "id": "defending",
+      "label": "Defending against the bomb",
+      "value_bn_1996usd": 937
+    }
+  ],
+  "layers": {
+    "core": {
+      "label": "Core",
+      "description": "Building, deploying, targeting and controlling the bomb",
+      "category_ids": [
+        "building",
+        "deploying",
+        "targeting"
+      ]
+    },
+    "core_plus_defense": {
+      "label": "Core + defense",
+      "description": "Adds defending against the bomb",
+      "category_ids": [
+        "building",
+        "deploying",
+        "targeting",
+        "defending"
+      ]
+    }
+  },
+  "checks": {
+    "sum_core_bn_1996usd": 4481,
+    "sum_core_plus_defense_bn_1996usd": 5418
+  },
+  "excluded_categories": [
+    {
+      "id": "dismantling",
+      "label": "Dismantling the bomb",
+      "value_bn_1996usd": 31,
+      "reason": "Includes projected future costs"
+    },
+    {
+      "id": "waste",
+      "label": "Nuclear waste management and environmental restoration",
+      "value_bn_1996usd": 365,
+      "reason": "Includes projected future costs"
+    },
+    {
+      "id": "victims",
+      "label": "Victims of nuclear weapons",
+      "value_bn_1996usd": 2.1,
+      "reason": "Outside the scope chosen for this site"
+    },
+    {
+      "id": "secrecy",
+      "label": "Nuclear secrecy",
+      "value_bn_1996usd": 3.1,
+      "reason": "Outside the scope chosen for this site"
+    },
+    {
+      "id": "oversight",
+      "label": "Congressional oversight of nuclear weapons",
+      "value_bn_1996usd": 0.9,
+      "reason": "Outside the scope chosen for this site"
+    }
+  ],
+  "reported_totals_bn_1996usd": {
+    "incurred_through_1996": 5481.1,
+    "including_projected_future_costs": 5821.0,
+    "implied_future_costs": 339.9
+  }
+}

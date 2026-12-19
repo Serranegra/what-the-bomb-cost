@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the bomb cost</title>
+  <meta name="author" content="Henrique Barbosa">
+  <meta name="claude:search" content="An interactive scrolling story about the opportunity cost of US nuclear weapons spending from 1940 to 1996. A radar-style opening counts up the total, then the page is drawn to scale at one pixel per billion dollars, with a glowing column for the bomb beside pale columns for federal energy, science, education, transport and health spending. A live meter converts the scrolled amount into school-years and solar plants. Similar to data-journalism scrollytelling pieces such as wealth shown to scale.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2308131f' stroke='%23ffb000'/%3E%3Cpath d='M8 8L14 5' stroke='%23ffb000'/%3E%3C/svg%3E">
+  <meta name="description" content="The US spent at least $8 trillion on nuclear weapons from 1940 to 1996. Scroll through it, one pixel per billion dollars.">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/scroll.css">
+</head>
+<body>
+  <main id="app">
+    <section class="opening" aria-labelledby="open-title">
+      <canvas id="radar" aria-hidden="true"></canvas>
+      <div class="opening-inner">
+        <h1 id="open-title" class="pre">Between 1940 and 1996, the United States spent at least</h1>
+        <p class="counter"><span id="counter" aria-live="polite">$0<span class="unit"> trillion</span></span><span class="stamp" aria-hidden="true">Minimum estimate</span></p>
+        <p class="post">on nuclear weapons.</p>
+        <div class="layer-switch">
+          <div class="segmented" role="group" aria-label="What to count">
+            <button type="button" data-layer="core" aria-pressed="true">Weapons</button>
+            <button type="button" data-layer="core_plus_defense" aria-pressed="false">Weapons + defense</button>
+          </div>
+          <p class="layer-note" id="layer-note"></p>
+          <p class="byline">By Henrique Barbosa</p>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#intro"><span aria-hidden="true"></span>Scroll through it</a>
+    </section>
+
+    <section class="intro" id="intro">
+      <p class="sheet">Sheet 2 of 4 &middot; Drawn to scale</p>
+      <h2>That number is too big to picture. So scroll through it.</h2>
+      <p>From here down, one pixel of height is one billion 2025 dollars.</p>
+      <p>The hatched columns are total federal spending on five areas of policy over the same years, 1940 to 1996. The red column is nuclear weapons.</p>
+      <p class="key"><i aria-hidden="true"></i>Scale: 1 pixel = $1 billion</p>
+      <p class="legend-row"><span><i class="civ" aria-hidden="true"></i>Federal programs, 1940&ndash;96</span><span><i class="bomb" aria-hidden="true"></i>Nuclear weapons</span></p>
+    </section>
+
+    <section class="scale" id="scale" aria-label="Spending drawn to scale">
+      <div class="lanes-head" id="lanes-head"></div>
+      <div class="track" id="track"></div>
+    </section>
+
+    <section class="track-end" id="track-end">
+      <p class="pre">That was</p>
+      <p class="counter" id="end-counter">$0</p>
+      <p class="post" id="end-post"></p>
+    </section>
+
+    <section class="spend" id="spend" aria-labelledby="spend-title">
+      <div class="spend-intro">
+        <p class="sheet">Sheet 3 of 4 &middot; Reallocation</p>
+        <h2 id="spend-title">Now spend it yourself.</h2>
+        <p>The whole budget is yours. Move the sliders to divide it, priced at today's costs. Nothing you allocate can be spent twice.</p>
+      </div>
+      <div class="budget" id="budget">
+        <div class="budget-top"><span id="budget-left">$0 left</span><span class="budget-of" id="budget-of"></span></div>
+        <div class="budget-bar" id="budget-bar"></div>
+      </div>
+      <div class="presets">
+        <button type="button" data-preset="even">Split it evenly</button>
+        <button type="button" data-preset="school">All to schools</button>
+        <button type="button" data-preset="reset">Start over</button>
+      </div>
+      <div class="items" id="items"></div>
+      <div class="share">
+        <button type="button" class="primary" id="make-card">Make my card</button>
+        <button type="button" id="copy-text">Copy as text</button>
+        <span class="share-status" id="share-status" role="status"></span>
+      </div>
+      <figure class="card-out" id="card-out" hidden>
+        <img id="card-img" alt="Your allocation of the US nuclear weapons budget">
+        <figcaption>Press and hold, or right-click, to save the image.</figcaption>
+      </figure>
+    </section>
+
+    <section class="deter" id="deter" aria-labelledby="deter-title">
+      <div class="deter-intro">
+        <p class="sheet">Sheet 4 of 4 &middot; Break-even</p>
+        <h2 id="deter-title">But didn't the bomb prevent World War III?</h2>
+        <p>This section does not say whether it did. It computes how much the arsenal would have had to reduce the risk of a great-power war for its cost to equal the cost of the war avoided.</p>
+        <p><b>p</b> is the reduction in the probability of such a war caused by the arsenal. If the true p is at least the break-even value below, the spending is covered in dollars.</p>
+      </div>
+
+      <div class="deter-grid">
+        <div class="controls">
+          <div class="ctl">
+            <label for="f-range">How much of the arsenal did deterrence need?</label>
+            <output id="f-out" for="f-range"></output>
+            <input type="range" id="f-range" min="5" max="100" step="1" value="100">
+            <div class="ticks" id="f-ticks"></div>
+            <p class="hint">100% means the whole arsenal was needed to deter. A lower share means a smaller arsenal would have deterred equally well.</p>
+          </div>
+          <div class="ctl">
+            <label for="c-range">How costly would the avoided war have been?</label>
+            <output id="c-out" for="c-range"></output>
+            <input type="range" id="c-range" min="0" max="1000" step="1" value="0">
+            <div class="ticks" id="c-ticks"></div>
+            <p class="hint">1&times; is World War II: US military spending plus the output lost by the other countries that fought. Larger multiples represent a larger war.</p>
+          </div>
+        </div>
+
+        <div class="verdict" aria-live="polite">
+          <p class="v-label">Break-even value of p</p>
+          <p class="v-big" id="v-big">0%</p>
+          <div class="pbar"><div class="pbar-fill" id="pbar-fill"></div><span class="pbar-100">100%</span></div>
+          <p class="v-text" id="v-text"></p>
+          <p class="v-formula" id="v-formula"></p>
+        </div>
+      </div>
+
+      <div class="deaths">
+        <p><b id="d-world">70 to 85 million</b> people died in World War II, <b id="d-us">405,399</b> of them American service members.</p>
+        <p>Those deaths are not given a dollar value in this calculation.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="meter pmeter" id="pmeter" aria-hidden="true"><span class="m-sub">Break-even p</span> <span class="m-main" id="pm-main">0%</span></div>
+  <div class="meter" id="meter" aria-hidden="true">
+    <span class="m-main" id="m-main">$0</span>
+    <span class="m-sub">= <b id="m-school">0</b> student-years of school</span>
+    <span class="m-sub solar">= <b id="m-solar">0</b>&times; the US solar fleet</span>
+  </div>
+
+  <footer class="site-footer">
+    <a href="methodology.html">Methodology</a>
+    <a href="data/g.json">Data</a>
+    <p class="byline">By Henrique Barbosa</p>
+    <p class="foot-note">Every number is computed in your browser from the files in the data folder. All values are minimum estimates in 2025 US dollars.</p>
+  </footer>
+
+  <script src="js/scroll.js"></script>
+</body>
+</html>

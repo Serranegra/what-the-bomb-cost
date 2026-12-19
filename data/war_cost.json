@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "name": "C: cost of the war that deterrence is assumed to have avoided (block 2, not yet used by the site)",
+    "price_basis": "2025 US dollars",
+    "definition": "C = M + L. M is US military spending in World War II. L is output lost by the other belligerents against their 1938 level. Military spending of the other belligerents is left out.",
+    "break_even": "p* = f x G / C, where f is the fraction of G needed to deter and G is cumulative nuclear spending.",
+    "no_valuation_of_life": "Deaths are shown as context only and are not given a dollar value. Leaving out the value of life raises p*; this is not neutral and must be stated on the methodology page.",
+    "author": "Henrique Barbosa"
+  },
+  "M_us_military": {
+    "unit": "trillions of 2025 US dollars",
+    "by_fiscal_year": {
+      "1941": 0.111,
+      "1942": 0.412,
+      "1943": 1.006,
+      "1944": 1.152,
+      "1945": 1.18
+    },
+    "sum": 3.861,
+    "source": "OMB Historical Tables FY2027, Table 3.1 National Defense outlays, deflated with Table 10.1 GDP price index (https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/)"
+  },
+  "L_lost_output_other_belligerents": {
+    "baseline": "Flat 1938 GDP level, no growth trend. The US and the UK have zero shortfall because their GDP rose.",
+    "source": {
+      "name": "Mark Harrison (ed.), The Economics of World War II, 1998, Table 1-3 (GDP, billions of 1990 international dollars)",
+      "url": "https://warwick.ac.uk/markharrison/public/ww2overview1998.pdf"
+    },
+    "years": [
+      1938,
+      1939,
+      1940,
+      1941,
+      1942,
+      1943,
+      1944,
+      1945
+    ],
+    "gdp_bn_intl_1990usd": {
+      "USA": [
+        800,
+        869,
+        943,
+        1094,
+        1235,
+        1399,
+        1499,
+        1474
+      ],
+      "UK": [
+        284,
+        287,
+        316,
+        344,
+        353,
+        361,
+        346,
+        331
+      ],
+      "USSR": [
+        359,
+        366,
+        417,
+        359,
+        274,
+        305,
+        362,
+        343
+      ],
+      "Germany": [
+        351,
+        384,
+        387,
+        412,
+        417,
+        426,
+        437,
+        310
+      ],
+      "Japan": [
+        169,
+        184,
+        192,
+        196,
+        197,
+        194,
+        189,
+        144
+      ],
+      "Italy": [
+        141,
+        151,
+        147,
+        144,
+        145,
+        137,
+        117,
+        92
+      ],
+      "France": [
+        186,
+        199,
+        82,
+        130,
+        116,
+        110,
+        93,
+        101
+      ],
+      "Austria": [
+        24,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12
+      ]
+    },
+    "series_notes": {
+      "France": "Spliced: Allied row for 1938-39 and 1945, Axis-occupied row for 1940-44. France is about 60% of the total shortfall, so treat with caution.",
+      "Italy": "Axis row for 1938-43, Allied row for 1944-45.",
+      "Austria": "Only the 1938 and 1945 endpoints are recorded here; no intermediate year falls below the 1938 level in the source.",
+      "general": "Harrison notes that 1938 comes from his Table 1-1, other years are partly interpolated, and some figures were corrected for a spreadsheet error."
+    },
+    "cumulative_shortfall_1939_45_bn_intl_1990usd": {
+      "USA": 0,
+      "UK": 0,
+      "USSR": 155,
+      "Germany": 41,
+      "Japan": 25,
+      "Italy": 77,
+      "France": 484,
+      "Austria": 12,
+      "total": 794
+    },
+    "conversion_to_2025usd": {
+      "method": "Ratio of US GDP in OMB fiscal-year dollars, deflated to 2025, to US GDP in Harrison/Maddison 1990 international dollars, for 1940-45",
+      "factor": {
+        "min": 1.83,
+        "mean": 1.98,
+        "max": 2.18
+      }
+    },
+    "L_tri_2025usd": {
+      "low": 1.46,
+      "central": 1.57,
+      "high": 1.73
+    },
+    "omissions": "Physical destruction of capital, deaths and the years after 1945 are not included, so L is a floor."
+  },
+  "C_unit_tri_2025usd": 5.43,
+  "slider_markers": {
+    "C_multiples_of_unit": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "f_values": [
+      1.0,
+      0.25,
+      0.1
+    ],
+    "note": "The multiples above 1 are editorial, not data."
+  },
+  "death_context_not_valued": {
+    "us_military_deaths_ww2": {
+      "value": 405399,
+      "source_url": "https://abmc.gov/node/533519"
+    },
+    "world_deaths_ww2_range": {
+      "low": 70000000,
+      "high": 85000000,
+      "source_url": "https://en.wikipedia.org/wiki/World_War_II_casualties",
+      "note": "Secondary source; includes famine and disease deaths. Verify against a primary source before publishing."
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "name": "Cumulative US federal outlays by function, 1940-1996",
+    "unit": "trillions of 1996 US dollars",
+    "brookings_source": {
+      "name": "Brookings Institution (Atomic Audit, Figure 2), read from the Physics Today/AIP reprint of the chart",
+      "url": "https://www.brookings.edu/u-s-government-historical-obligations-by-function-1940-1996",
+      "url_note": "The Social Security figure (7.9) comes from the Physics Today article text.",
+      "reprint_url": "https://aip.brightspotcdn.com/PTO.v51.i8.49_1.online.pdf",
+      "accessed": "2026-12-19"
+    },
+    "omb_source": {
+      "name": "OMB Historical Tables FY2027, Table 3.1 (outlays by function) deflated with Table 10.1 (GDP price index), summed 1940-1996 including the transition quarter",
+      "formula": "real_1996(t) = nominal(t) x D(1996) / D(t)",
+      "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/"
+    },
+    "range_rule": "Each ratio G/B is shown as a range: the low end uses the Brookings value (same dollars as G), the high end uses the OMB value recomputed with today's GDP deflator. Brookings values are 5-30% higher, probably because of deflator vintage (unverified).",
+    "reconciliation_warning": "The listed Brookings items sum to 50.377 trillion including Social Security, against a reported total of 51.558. The 1.2 trillion gap is not reconciled.",
+    "education_note": "Education here is federal outlays only (education, training, employment and social services), not state and local school spending.",
+    "author": "Henrique Barbosa"
+  },
+  "total_federal": {
+    "brookings_tri_1996usd": 51.558,
+    "omb_recalculated_tri_1996usd": 43.26
+  },
+  "items": [
+    {
+      "id": "education",
+      "label": "Education, training and social services",
+      "label_full": "Education, training, employment, social services (federal)",
+      "brookings": 1.554,
+      "omb": 1.392,
+      "featured": true
+    },
+    {
+      "id": "transportation",
+      "label": "Transportation",
+      "label_full": "Transportation",
+      "brookings": 1.572,
+      "omb": 1.324,
+      "featured": true
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "label_full": "Health",
+      "brookings": 1.7,
+      "omb": 1.608,
+      "featured": true
+    },
+    {
+      "id": "science_space",
+      "label": "Science, space and technology",
+      "label_full": "General science, space and technology",
+      "brookings": 0.59,
+      "omb": 0.528,
+      "featured": true
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "label_full": "Energy",
+      "brookings": 0.315,
+      "omb": 0.279,
+      "featured": true
+    },
+    {
+      "id": "income_security",
+      "label": "Income security",
+      "label_full": "Income security",
+      "brookings": 5.346,
+      "omb": 5.008,
+      "featured": false
+    },
+    {
+      "id": "net_interest",
+      "label": "Net interest on the debt",
+      "label_full": "Net interest",
+      "brookings": 4.772,
+      "omb": 4.498,
+      "featured": false
+    },
+    {
+      "id": "social_security",
+      "label": "Social Security",
+      "label_full": "Social Security",
+      "brookings": 7.9,
+      "omb": 7.331,
+      "featured": false,
+      "note": "Brookings value taken from article text, not the chart"
+    },
+    {
+      "id": "medicare",
+      "label": "Medicare",
+      "label_full": "Medicare",
+      "brookings": 2.317,
+      "omb": 2.196,
+      "featured": false
+    },
+    {
+      "id": "veterans",
+      "label": "Veterans benefits and services",
+      "label_full": "Veterans benefits and services",
+      "brookings": 1.817,
+      "omb": 1.668,
+      "featured": false
+    },
+    {
+      "id": "international",
+      "label": "International affairs",
+      "label_full": "International affairs",
+      "brookings": 1.235,
+      "omb": 0.953,
+      "featured": false
+    },
+    {
+      "id": "agriculture",
+      "label": "Agriculture",
+      "label_full": "Agriculture",
+      "brookings": 0.971,
+      "omb": 0.823,
+      "featured": false
+    },
+    {
+      "id": "natural_resources",
+      "label": "Natural resources and environment",
+      "label_full": "Natural resources and environment",
+      "brookings": 0.844,
+      "omb": 0.735,
+      "featured": false
+    },
+    {
+      "id": "community_dev",
+      "label": "Community and regional development",
+      "label_full": "Community and regional development",
+      "brookings": 0.41,
+      "omb": 0.373,
+      "featured": false
+    },
+    {
+      "id": "justice",
+      "label": "Administration of justice",
+      "label_full": "Administration of justice",
+      "brookings": 0.34,
+      "omb": 0.313,
+      "featured": false
+    }
+  ],
+  "excluded_from_comparison": [
+    {
+      "id": "defense_ex_nuclear",
+      "label": "National defense excluding nuclear weapons",
+      "brookings": 13.213,
+      "omb": null,
+      "reason": "OMB 'National Defense' includes part of the nuclear spending (14.708), so the two series are not comparable"
+    },
+    {
+      "id": "nuclear",
+      "label": "Nuclear weapons and infrastructure",
+      "brookings": 5.481,
+      "omb": null,
+      "reason": "This is G itself"
+    }
+  ]
+}

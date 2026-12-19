@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "price_basis": "2025 US dollars",
+    "author": "Henrique Barbosa"
+  },
+  "school": {
+    "id": "school",
+    "unit": "student-year of public school",
+    "source": {
+      "name": "NCES, Digest of Education Statistics 2025, Table 236.60 (expenditure per pupil in fall enrollment)",
+      "url": "https://nces.ed.gov/programs/digest/d25/tables/dt25_236.60.asp",
+      "accessed": "2026-12-19"
+    },
+    "nominal_2022_23_usd": {
+      "current": 16560,
+      "total": 18905
+    },
+    "definitions": {
+      "current": "Current expenditures per enrolled pupil (day-to-day operating spending)",
+      "total": "Total expenditures per enrolled pupil (adds capital outlay, interest and other)"
+    },
+    "inflation_to_2025": {
+      "deflator": "GDP price index, OMB Table 10.1, FY2023 to FY2025",
+      "index_from": 1.2216,
+      "index_to": 1.2856
+    },
+    "central_rule": "Midpoint between the current and total figures. This is an editorial choice, not a measured value.",
+    "cross_check": {
+      "nces_cpi_based_2024_25_usd": {
+        "current": 17553,
+        "total": 20039
+      },
+      "difference_vs_gdp_deflator_pct": -0.7
+    },
+    "heterogeneity_note": "These are national averages. State current spending per pupil ranged from 9,496 to 29,284 (FY2022)."
+  },
+  "solar": {
+    "id": "solar",
+    "unit": "GWac of utility-scale solar",
+    "source": {
+      "name": "Lawrence Berkeley National Laboratory, Utility-Scale Solar, 2026 edition (2025 data)",
+      "url": "https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition",
+      "accessed": "2026-12-19"
+    },
+    "capex_usd_per_wac": {
+      "low": 1.53,
+      "central": 1.69,
+      "high": 2.1,
+      "notes": {
+        "low": "Projects above 250 MWac",
+        "central": "Capacity-weighted average of 2025 projects",
+        "high": "Projects below 20 MWac"
+      }
+    },
+    "fleet_gwac": 139.2,
+    "fleet_note": "Sum of the LBNL sample; consistent with 80.2 GWac at end-2023 plus 30 added in 2024 and 29 in 2025.",
+    "cap_multiple_of_fleet": 40,
+    "cap_rule": "Equivalences are counted up to 40 times today's fleet. Beyond that the unit cost is not a reliable guide.",
+    "capex_scope_warning": "Capital cost of the plant only. Grid connection, land and storage are not checked and may not be included.",
+    "capacity_factor_new_plants": 0.25,
+    "not_used": {
+      "pv_plus_battery_usd_per_wac_pv": 2.69
+    }
+  }
+}

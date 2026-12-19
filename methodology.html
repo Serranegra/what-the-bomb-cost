@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology | What the bomb cost</title>
+  <meta name="author" content="Henrique Barbosa">
+  <meta name="description" content="Sources, definitions and limits of every number on What the bomb cost.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23173f6e' stroke='%23f2f6ff'/%3E%3Cpath d='M8 8L14 5' stroke='%23e4432d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/scroll.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Main"><a class="home" href="./">What the bomb cost</a><a href="data/g.json">Data</a></nav>
+  <main class="doc">
+    <h1>Methodology</h1>
+    <p class="byline">By Henrique Barbosa &middot; December 2026</p>
+    <p>All numbers are computed in the browser from the JSON files in the <code>data</code> folder. All values are in 2025 US dollars.</p>
+    <div class="toc"><a href="#total">Total</a><a href="#prices">Prices</a><a href="#columns">Columns</a><a href="#units">School and solar</a><a href="#spend">Spend it yourself</a><a href="#deter">Break-even</a><a href="#sources">Sources</a><a href="#author">Author</a></div>
+
+    <h2 id="total">Total spending on nuclear weapons</h2>
+    <p>Source: <em>Atomic Audit</em> (Schwartz, ed., Brookings, 1998), chart of estimated minimum incurred costs, 1940 to 1996.</p>
+    <ul>
+      <li><strong>Weapons:</strong> building, deploying, targeting and controlling the bomb. $4.481 trillion in 1996 dollars, $8.45 trillion in 2025 dollars.</li>
+      <li><strong>Weapons + defense:</strong> adds defense against nuclear attack. $5.418 trillion in 1996 dollars, $10.22 trillion in 2025 dollars.</li>
+      <li><strong>Not included:</strong> dismantling, waste and environmental cleanup, compensation to victims, secrecy and congressional oversight. Together about $0.4 trillion in 1996 dollars. The first two include projected future costs.</li>
+    </ul>
+    <p>The source calls these figures minimum estimates. Only cumulative totals are available, not yearly amounts.</p>
+    <p>The chart gives shares by category. Each value was matched to its category using the six printed percentages. The categories sum to $5,820.1 billion; the reported total is $5,821.0 billion.</p>
+    <p>The period ends in 1996. No later series with the same scope was found.</p>
+
+    <h2 id="prices">Prices</h2>
+    <p>Deflator: GDP price index, OMB Historical Tables FY2027, Table 10.1. Factor from 1996 to 2025: 1.886.</p>
+    <p>Ratios between two 1940 to 1996 totals do not depend on the base year. School and solar figures do, because they use current unit costs.</p>
+
+    <h2 id="columns">Federal spending columns</h2>
+    <p>Cumulative federal outlays, 1940 to 1996, for five budget functions: energy; general science, space and technology; education, training, employment and social services; transportation; health.</p>
+    <ul>
+      <li>Values come from Brookings (<em>Atomic Audit</em>, Figure 2, reprinted by Physics Today). They use the same dollars as the total.</li>
+      <li>A recalculation from OMB Table 3.1 with the current GDP deflator gives values 5% to 30% lower. Total federal outlays: $43.3 trillion (OMB recalculation) against $51.6 trillion (Brookings). The cause of the gap was not verified. Both series are in <code>data/benchmarks.json</code>.</li>
+      <li>The Brookings items sum to $50.4 trillion, not $51.6 trillion. This gap was not reconciled.</li>
+      <li>Education is federal spending only. State and local spending is not included.</li>
+    </ul>
+    <p>On the main page, one pixel of height equals $1 billion.</p>
+
+    <h2 id="units">School-years and solar capacity</h2>
+    <p><strong>School-year.</strong> NCES expenditure per enrolled pupil, 2022-23: $16,560 current, $18,905 total (adds capital outlay and interest). In 2025 dollars: $17,428 and $19,895. <strong>The site uses the midpoint, $18,662. The midpoint is an assumption, not a measured value.</strong> These are national averages. Current spending per pupil ranged from about $9,500 to $29,300 by state in 2022.</p>
+    <p><strong>Solar.</strong> Lawrence Berkeley National Laboratory, Utility-Scale Solar, 2026 edition: $1.69 per watt (AC), capacity-weighted average for 2025 projects. Current US fleet: about 139 GW.</p>
+    <ul>
+      <li>Conversion stops at 40 times the current fleet. Beyond that, a unit cost measured on one year of construction is not a reliable guide.</li>
+      <li>The cost covers the plant. Whether it includes grid connection, land or storage was not checked.</li>
+    </ul>
+
+    <h2 id="spend">Spend it yourself</h2>
+    <p>The sliders divide the same total. Science, health and transport are shown as multiples of their 1940 to 1996 federal spending (Brookings values). The image and text for sharing use the same numbers.</p>
+
+    <h2 id="deter">Break-even of deterrence</h2>
+    <p class="formula">p* = f &times; G &divide; C</p>
+    <ul>
+      <li><strong>G:</strong> total nuclear spending, as above.</li>
+      <li><strong>f:</strong> share of G needed for deterrence. 100% means the whole arsenal was needed.</li>
+      <li><strong>C:</strong> cost of the war avoided.</li>
+      <li><strong>p*:</strong> the minimum reduction in the probability of that war, in percentage points over the period, for which the cost of the arsenal equals the expected cost avoided. It is not the probability that deterrence worked.</li>
+    </ul>
+    <p><strong>Unit of C: one World War II, $5.43 trillion.</strong></p>
+    <ul>
+      <li>US military spending, 1941 to 1945: $3.86 trillion (OMB Table 3.1, GDP deflator).</li>
+      <li>Output lost by the other belligerents: $1.57 trillion (range $1.46 to $1.73 trillion). Sum over 1939 to 1945 of each country's GDP shortfall from its 1938 level, from Harrison (1998), Table 1-3. Converted with the ratio of US GDP in OMB and Harrison. The US and the UK count zero because their GDP rose.</li>
+    </ul>
+    <p>The slider runs from 0.5 to 50 times this unit. The marks at 2, 5 and 10 are reference points, not estimates.</p>
+    <p><strong>Not included in C:</strong></p>
+    <ul>
+      <li>A dollar value for the 70 to 85 million deaths.</li>
+      <li>Destroyed capital and losses after 1945.</li>
+      <li>Military spending of countries other than the US.</li>
+      <li>The risk of nuclear war created by the arsenal itself.</li>
+    </ul>
+    <p>Leaving out the first three makes p* larger. Leaving out the fourth makes p* smaller.</p>
+    <p>France accounts for about 60% of lost output. Its series combines two rows of Harrison's table (occupied and liberated France), so it is the least reliable input in this section.</p>
+
+    <h2 id="limits">Scope</h2>
+    <p>The site shows what the same money could have bought and what deterrence would have had to achieve to cover its cost. It does not say whether the money should have been spent differently or whether deterrence worked.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Accessed 19 December 2026.</p>
+    <ul>
+      <li>Schwartz, S. I. (ed.), <em>Atomic Audit: The Costs and Consequences of U.S. Nuclear Weapons Since 1940</em>, Brookings Institution Press, 1998. <a href="https://www.brookings.edu/book/atomic-audit/">Book page</a>.</li>
+      <li>NTI / Brookings, <a href="https://www.nti.org/media/pdfs/estimated_minimum_incurred_costs_us_nuclear_weapons_program.pdf">Estimated Minimum Incurred Costs of U.S. Nuclear Weapons Programs, 1940&ndash;1996</a> (chart, PDF).</li>
+      <li>Brookings, <a href="https://www.brookings.edu/u-s-government-historical-obligations-by-function-1940-1996">U.S. Government Historical Obligations by Function, 1940&ndash;1996</a>.</li>
+      <li>Physics Today, vol. 51, no. 8 (1998), <a href="https://aip.brightspotcdn.com/PTO.v51.i8.49_1.online.pdf">report on Atomic Audit</a> (PDF). Source of the Social Security figure.</li>
+      <li>Office of Management and Budget, <a href="https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/">Historical Tables</a>, FY2027, Tables 3.1 and 10.1.</li>
+      <li>National Center for Education Statistics, Digest of Education Statistics 2025, <a href="https://nces.ed.gov/programs/digest/d25/tables/dt25_236.60.asp">Table 236.60</a>.</li>
+      <li>Lawrence Berkeley National Laboratory, <a href="https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition">U.S. Utility-Scale Solar, 2026 Edition</a>.</li>
+      <li>Harrison, M. (ed.), <em>The Economics of World War II</em>, Cambridge University Press, 1998. <a href="https://warwick.ac.uk/markharrison/public/ww2overview1998.pdf">Overview chapter</a> (PDF), Table 1-3.</li>
+      <li>American Battle Monuments Commission, <a href="https://abmc.gov/node/533519">World War II burials and memorializations</a>. US military deaths.</li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/World_War_II_casualties">World War II casualties</a>. Range of total deaths; secondary source.</li>
+    </ul>
+
+    <h2 id="author">Author</h2>
+    <p>Henrique Barbosa. Data, code and methodology are open for review in the project files.</p>
+  </main>
+  <footer class="site-footer"><a href="./">Back to the main page</a></footer>
+</body>
+</html>
